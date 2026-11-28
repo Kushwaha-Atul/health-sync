@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- top navigation -->
+
+
+
+
+    <nav class="nav-options">
+        <h2>💊MedPlanner</h2>
+
+        <a href="#dashboard">Dashboard</a>
+        <a href="#medicines">Medicines</a>
+        <a href="#history">History</a>
+        <a href="#notifications">Notification History</a>
+
+        <!-- these buttons open the login and add medicine forms -->
+        <button class="add-medicine-button" onclick="openAddMedicineForm()">+ Add Medicine</button>
+        <button class="login-button" onclick="openLoginForm()">Login</button>
+
+    </nav>
+
+
+    <!-- Body -->
+
+    <main>
+        <div class="moto">
+            <h5 class="statement">
+                🔒 Privacy you can trust - your medicine details stay in your browser and are never shared
+            </h5>
+        </div>
+
+        <div>
+            <!-- DASHBOARD SECTION -->
+             <section id="dashboard">
+
+                <div class="greeting">
+                    <h2>Good evening!👋</h2>
+                </div>
+
+                <div class="sub-greeting">
+                    Here are your medicines for today,
+                    <span class="today-date">
+                        Saturday,November 21
+                    </span>
+                </div>
+
+
+                <!-- Dashboard status cards -->
+                 <div class="status-grid">
+                    <div class="status-card">
+                        <div class="label">TOTAL MEDICINES</div>
+                        <div class="value" id="total-medicines-count">0</div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="label">LOW STOCK</div>
+                        <div class="value" id="low-stock-count">0</div>
+                        <div class="sub">Medicines</div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="label">NEXT REFILL</div>
+                        <div class="value" id="next-refill-name">No Data Available</div>
+                    </div>
+                 </div>
+
+                 <!-- Today's Doses -->
+                  <div class="dashboard-layout">
+                    <div class="section-header">
+                        <h3>Today's Doses</h3>
+                    </div>
+
+                    <p id="no-medicines-message">No medicines scheduled yet.</p>
+
+                    <ul id="today-dose-list"></ul>
+
+                  </div>
+             </section>
+
+
+
+             <!-- MEDICINE SECTION -->
+              <section id="medicines">
+                <h2>My Medicines</h2>
+
+                <!-- medicine cards will be added here -->
+                <div class="med-grid" id="medicine-grid"></div>
+              </section>
+
+
+              <!-- HISTORY SECTION -->
+               <section id="history">
+                <h2>Medicine History</h2>
+
+                <p id="history-empty">No doses taken yet.</p>
+                <div id="history-list"></div>
+               </section>
+
+               <!-- NOTIFICATION SECTION -->
+                <section id="notifications">
+                    <h2>Notification History</h2>
+                    <p>Your medicine reminders and alerts will appear here.</p>
+
+                    <button class="enable-button" onclick="enableNotifications()">Enable Notifications</button>
+                    <p id="notification-status">Notifications are off.</p>
+
+                    <div class="notification-box" id="notification-box"></div>
+                </section>
+
+
+        </div>
+
+
+    </main>
+    <!-- add medicine form - hidden until the button is clicked -->
+    <div id="add-medicine-form" class="form-popup">
+        <div class="form-box">
+            <h3>Add Medicine</h3>
+
+            <form onsubmit="return saveMedicine(event)">
+                <label>Medicine name</label>
+                <input type="text" id="new-medicine-name" placeholder="e.g. Vitamin D3" required>
+
+                <label>Dosage</label>
+                <input type="text" id="new-medicine-dose" placeholder="e.g. 2000 IU" required>
+
+                <label>Time</label>
+                <input type="time" id="new-medicine-time" required>
+
+                <label>Initial stock (tablets)</label>
+                <input type="number" id="new-medicine-stock" min="0" value="70" required>
+
+                <label>Finish date (optional)</label>
+                <input type="date" id="new-medicine-date">
+
+                <button type="submit" class="save-button">Save Medicine</button>
+                <button type="button" class="cancel-button" onclick="closeAddMedicineForm()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- login form - hidden until the Login button is clicked -->
+    <div id="login-form" class="form-popup">
+        <div class="form-box">
+            <h3>Patient Login</h3>
+
+            <form onsubmit="return saveLogin(event)">
+                <label>Patient name</label>
+                <input type="text" id="login-name" placeholder="e.g. Alex" required>
+
+                <label>Age</label>
+                <input type="number" id="login-age" min="1" placeholder="e.g. 42" required>
+
+                <label>Password</label>
+                <input type="password" id="login-password" required>
+
+                <button type="submit" class="save-button">Log In</button>
+                <button type="button" class="cancel-button" onclick="closeLoginForm()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
